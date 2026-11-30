@@ -242,11 +242,14 @@ check-enc-volumes:
             - name: enc-port-data
               path: /home/user/.enc-port-data
         plan:
-            - check: the layer declares the encrypted beds' volume container paths — the deploy places each backing (type encrypted) locally
+            - check: the declared container paths are MOUNT POINTS, not baked image dirs — they must be absent in the image, where the deploy mounts each backing
               id: enc-volume-paths-declared
+              exit_status: 0
               context:
                 - build
-              command: "grep -q 'name: enc-data' charly.yml && grep -q 'name: enc-port-data' charly.yml"
+              command:
+                command: "test -d /home/user && test ! -e /home/user/.enc-data && test ! -e /home/user/.enc-port-data"
+                in_container: true
 
 check-stepkind-emit-pod:
     pod:
