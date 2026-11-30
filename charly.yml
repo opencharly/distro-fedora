@@ -224,33 +224,6 @@ check-addcandy-pod:
 # emitTasks at box build) and the pod-overlay analogue of check-addcandy-pod. The bed runner's
 # auto CHARLY_REPO_OVERRIDE builds the candies from the LOCAL superproject tree (the :vTAG is a
 # nominal fetch coordinate). Reuses the already-built check-pod image so the bed stays light.
-# The encrypted-volume beds' LAYER declaration: the container paths live here (D-VOL-1); each
-# deploy places the backing (type: encrypted) locally (D-VOL-2), never restating path or sharing.
-check-enc-volumes:
-    candy:
-        description: >-
-            Declares the container paths of the encrypted-volume fixture volumes used by the
-            check-enc-pod and check-enc-port-pod beds. The layer owns the path (sharing defaults
-            to exclusive); each bed places the encrypted backing locally. Composes
-            layer-supervisord (already in the check-pod chain) so the layer has a real
-            installation to perform, as the build validator requires.
-        candy:
-            - '@github.com/opencharly/layer-supervisord:v2026.271.1817'
-        volume:
-            - name: enc-data
-              path: /home/user/.enc-data
-            - name: enc-port-data
-              path: /home/user/.enc-port-data
-        plan:
-            - check: the declared container paths are MOUNT POINTS, not baked image dirs — they must be absent in the image, where the deploy mounts each backing
-              id: enc-volume-paths-declared
-              exit_status: 0
-              context:
-                - build
-              command:
-                command: "test -d /home/user && test ! -e /home/user/.enc-data && test ! -e /home/user/.enc-port-data"
-                in_container: true
-
 check-stepkind-emit-pod:
     pod:
         image: check-pod
@@ -372,6 +345,33 @@ check-enc-port-pod:
 # round-trip + the moved command-building logic with ZERO tailscale/cloudflare credentials.
 # The pod carries NO live `tunnel:` (a real ExecStartPost=tailscale serve on a logged-out
 # host would fail steady-state). Reuses the already-built check-pod image so the bed is light.
+# The encrypted-volume beds' LAYER declaration: the container paths live here (D-VOL-1); each
+# deploy places the backing (type: encrypted) locally (D-VOL-2), never restating path or sharing.
+check-enc-volumes:
+    candy:
+        description: >-
+            Declares the container paths of the encrypted-volume fixture volumes used by the
+            check-enc-pod and check-enc-port-pod beds. The layer owns the path (sharing defaults
+            to exclusive); each bed places the encrypted backing locally. Composes
+            layer-supervisord (already in the check-pod chain) so the layer has a real
+            installation to perform, as the build validator requires.
+        candy:
+            - '@github.com/opencharly/layer-supervisord:v2026.271.1817'
+        volume:
+            - name: enc-data
+              path: /home/user/.enc-data
+            - name: enc-port-data
+              path: /home/user/.enc-port-data
+        plan:
+            - check: the declared container paths are MOUNT POINTS, not baked image dirs — they must be absent in the image, where the deploy mounts each backing
+              id: enc-volume-paths-declared
+              exit_status: 0
+              context:
+                - build
+              command:
+                command: "test -d /home/user && test ! -e /home/user/.enc-data && test ! -e /home/user/.enc-port-data"
+                in_container: true
+
 check-tunnel-pod:
     pod:
         image: check-pod
