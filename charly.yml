@@ -287,8 +287,6 @@ check-enc-pod:
         lifecycle: dev
         description: >-
             Sole proof of the encrypted-volume (gocryptfs) mount path end-to-end through the externalized candy/plugin-enc (C16a). Reuses the check-pod image, composes the check-enc-volumes layer (which declares enc-data's container path) and places the encrypted backing locally (type: encrypted); the bed's `charly config` step runs charly's in-core enc shim (encPlanFor host-prelift -> verb:enc OpExecute), which drives `gocryptfs -init` then `systemd-run --scope --user gocryptfs -allow_other` on the host, after which the container binds the FUSE plain dir. Asserts host-side `charly config status check-enc-pod` reports the volume initialized AND mounted (encStatus, still core), and an in-container write to the mount point reads back (the FUSE-backed plain dir is bind-mounted + writable). Passphrase via the GOCRYPTFS_PASSWORD env hook (resolveEncPassphrase source 1) — export it for the run; the bed host needs gocryptfs + fusermount3 + a user systemd session.
-        add_candy:
-            - check-enc-volumes
         volume:
             - name: enc-data
               type: encrypted
@@ -334,8 +332,6 @@ check-enc-port-pod:
         lifecycle: dev
         description: >-
             R10 witness for the round-3 config-flow ordering regression (opencharly/charly#183): proves a PORTED deploy's PROJECT-declared `volume:` override still applies on its first `charly config` despite the port-resolution block running first and pre-creating the per-host overlay entry. Reuses the `web` candy (web-layer, port: [8080], auto-allocated host port), composes the check-enc-volumes layer (which declares enc-port-data's container path) and places the encrypted backing locally (type: encrypted) — the companion to check-enc-pod, which alone declares no port and so never exercises this ordering hazard. Asserts BOTH the port resolves and is reachable (the port block ran, exactly as for any ported deploy) AND the encrypted volume is initialized and mounted (the project-declared-volume fallback still fired). Passphrase via the GOCRYPTFS_PASSWORD env hook (resolveEncPassphrase source 1) — export it for the run; the bed host needs gocryptfs + fusermount3 + a user systemd session. PRECONDITION (like check-enc-pod): this bed's enc secret must be pre-seeded once — `charly secrets set charly/enc check-enc-port-pod <passphrase>` — matching the GOCRYPTFS_PASSWORD value, BEFORE its first `charly check run`. Root cause (RCA'd 2026-07-24): `ResolveEncPassphrase`'s env-var branch (`sdk/deploykit/enc_passphrase.go`, source 1) never persists to the credential store the way its auto-generate branch does, so a brand-new bed's systemd-driven non-interactive re-config (`ExecStartPre`, no env var visible) cannot find the passphrase and times out after 2 minutes — a standing enc-mechanism gap filed as opencharly/sdk#667 (the env-var branch must persist like the auto-generate branch's `cred.Write`), not something this bed's own R10 masks: the volume-resolution fix itself is proven at the earlier `config`/mount step, independent of this precondition.
-        add_candy:
-            - check-enc-volumes
         volume:
             - name: enc-port-data
               type: encrypted

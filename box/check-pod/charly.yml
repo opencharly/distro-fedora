@@ -35,6 +35,9 @@ check-pod:
             # into the image. The examplebuilder-build-baked check below proves it executed.
             - '@github.com/opencharly/plugin-example-builder/candy/plugin-example-builder:v2026.334.1027'
             - '@github.com/opencharly/layer-examplebuilder-consumer:v2026.272.0058'
+            # The encrypted-volume beds' container-path declarations (D-VOL-1). The label is
+            # written at image build, so the volumes must ride the image's candy chain.
+            - check-enc-volumes
         plan:
             - check: the examplebuilder external builder plugin EXECUTED at image build — its OpResolve emitted a multi-stage builder that COPYd /opt/examplebuilder-artifact into the check-pod image (proves the build-time external-BUILDER seam emitExternalBuilderStages + Invoke(OpResolve))
               id: examplebuilder-build-baked
