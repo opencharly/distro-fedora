@@ -27,7 +27,7 @@ Each skill's prose is authored here, in the skill's own file; the `charly.yml`
 harness discovers the file natively and resolves it from the address form below,
 so the addresses carry no path — do not add one here.
 
-## Load these skills first (R0)
+## Load these skills first (C0)
 
 - `/charly-distros:fedora` — the Fedora 43 base image; root of the RPM hierarchy.
 - `/charly-distros:fedora-builder`, `/charly-distros:fedora-nonfree`,
@@ -37,6 +37,6 @@ so the addresses carry no path — do not add one here.
   shell quoted end to end by opencharly.ai, and the Valkey test box.
 
 **Authoritative rules live in the `opencharly` superproject's root `AGENTS.md`**
-(R0–R10, hard-cutover, AI attribution, git-workflow). This file only signposts
+(C0, C1, C4, C5, C6, C7, C8, C9, C10, C11, C12, hard-cutover, AI attribution, git-workflow). This file only signposts
 and restates no rule. The multi-agent workflow is in `/charly-internals:agents`.
 History lives in this repo's `CHANGELOG/` (one file per CalVer).
