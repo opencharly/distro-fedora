@@ -56,9 +56,18 @@ check-charly-fedora-pod:
                 - runtime
               command:
                 command: |
+                  # On a GPU host charly injects the driver through CDI, which bind-mounts each
+                  # driver lib (and its hooks add symlinks). So a matching REGULAR file that is
+                  # not its own mount point was BAKED into the image: that is what fails. A bare
+                  # presence test failed this bed on every GPU host for the correct delivery
+                  # (opencharly/distro-fedora#148).
                   set -e
                   test ! -e /usr/bin/nvidia-ctk
-                  test -z "$(find /usr/lib /usr/lib32 /usr/lib64 -maxdepth 1 \( -name 'libnvidia-*.so*' -o -name 'libcuda.so*' -o -name 'libcudadebugger.so*' \) 2>/dev/null)"
+                  baked=""
+                  for f in $(find /usr/lib /usr/lib32 /usr/lib64 -maxdepth 1 -type f \( -name 'libnvidia-*.so*' -o -name 'libcuda.so*' -o -name 'libcudadebugger.so*' \) 2>/dev/null); do
+                    awk -v p="$f" '$5 == p {found=1} END {exit !found}' /proc/self/mountinfo || baked="$baked $f"
+                  done
+                  test -z "$baked" || { echo "baked driver user-space (regular files, not CDI bind mounts):$baked" >&2; exit 1; }
                 in_container: true
 check-openwebui-qdrant-pod:
     pod:
@@ -427,7 +436,13 @@ check-fedora-vm:
         lifecycle: dev
         description: Sole proof the charly toolchain installs on a Fedora Cloud 43 guest — the charly candy installs the binary from the published dnf repo (the distro-repo mechanism, charly#388), landing /usr/bin/charly; the composed virtualization/gocryptfs/socat layers install their deps. Disposable Fedora Cloud 43 libvirt VM, overlays the add_candy charly layer, then asserts charly binary + version (CHARLY-BINARY-OK) and the welded command plugins dispatching project-less (WELDED-CMD-PROJECT-LESS-OK).
         add_candy:
-            - '@github.com/opencharly/layer-charly:v2026.292.2352'
+            - '@github.com/opencharly/layer-charly:v2026.336.1912'
+            # The bed deploys onto a VM, so the "vm" deploy substrate must be in this bed's own
+            # candy closure - measured: without it, `deploy add` fails with
+            # `the "vm" deploy substrate is not available in this project - its deploy plugin
+            # (plugin-deploy-vm) is not in the candy closure`. Same remedy, and the same tag, as
+            # distro-debian's and distro-ubuntu's debootstrap VM beds. opencharly/charly#1181.
+            - '@github.com/opencharly/plugin-deploy-vm/candy/plugin-deploy-vm:v2026.314.0712'
         install_opts:
             allow_repo_changes: true
             allow_root_tasks: true
