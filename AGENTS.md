@@ -37,6 +37,6 @@ so the addresses carry no path — do not add one here.
   shell quoted end to end by opencharly.ai, and the Valkey test box.
 
 **Authoritative rules live in the `opencharly` superproject's root `AGENTS.md`**
-(R0–R10, hard-cutover, AI attribution, git-workflow). This file only signposts
-and restates no rule. The multi-agent workflow is in `/charly-internals:agents`.
+(C0–C12, hard-cutover, AI attribution, git-workflow). This file only signposts
+and restates no rule. Delegating to sub-agents is `/charly-internals:delegation`.
 History lives in this repo's `CHANGELOG/` (one file per CalVer).
