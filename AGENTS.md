@@ -27,7 +27,7 @@ Each skill's prose is authored here, in the skill's own file; the `charly.yml`
 harness discovers the file natively and resolves it from the address form below,
 so the addresses carry no path — do not add one here.
 
-## Load these skills first (R0)
+## Load these skills first (C0)
 
 - `/charly-distros:fedora` — the Fedora 43 base image; root of the RPM hierarchy.
 - `/charly-distros:fedora-builder`, `/charly-distros:fedora-nonfree`,

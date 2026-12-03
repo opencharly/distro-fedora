@@ -25,7 +25,7 @@
 #  ruling replaced.
 #  A node-level `description:` is unreachable once that file exists (projectSkill
 #  takes `sf.Description` unconditionally on the file branch), so keeping it would
-#  be the R2 duplication this programme blocks on.
+#  be the C4 duplication this programme blocks on.
 fedora-skills:
     candy:
         description: |-

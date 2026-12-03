@@ -147,7 +147,7 @@ check-openwebui-qdrant-pod:
 # box/tutorial-shell is the box quoted end to end in opencharly.ai's quickstart and
 # concepts pages. Because the site excerpts it rather than paraphrasing it, this bed
 # is what stops the published example from rotting: the moment the box stops
-# building, stops composing, or stops reaching steady state, the R10 roster fails —
+# building, stops composing, or stops reaching steady state, the C11 roster fails —
 # instead of a reader discovering it by pasting a snippet that no longer works.
 check-tutorial-shell:
     pod:
@@ -155,10 +155,10 @@ check-tutorial-shell:
         disposable: true
         lifecycle: dev
         description: >-
-            Sole proof of the DOCUMENTED teaching example — the tutorial-shell box that opencharly.ai quotes verbatim in its quickstart and concepts curriculum. Builds the box (supervisord + ripgrep + sshd) on the bare Fedora base, deploys it as a pod, brings it to steady state, and does it again after a fresh rebuild. sshd declares a service:, so charly resolves the init the target needs; the box lists the supervisord candy explicitly so the assembled /etc/supervisord.conf is deterministic, and its own plan asserts sshd became a supervisord program. The acceptance content is the composed candies' own runtime probes — sshd's service and published-port checks and supervisord's control-socket check — each candy contributing its acceptance plan and not merely its binary. The box's image-scope check asserts the wiring itself: [program:sshd] in the assembled supervisord config, a block no composed candy produces on its own. Carries no plan: of its own. Every live claim here is already covered by the composed candies' runtime probes, so a bed plan could only duplicate them (R2), and the duplicate would pass for the wrong reason: testing the candy rather than this deployment.
+            Sole proof of the DOCUMENTED teaching example — the tutorial-shell box that opencharly.ai quotes verbatim in its quickstart and concepts curriculum. Builds the box (supervisord + ripgrep + sshd) on the bare Fedora base, deploys it as a pod, brings it to steady state, and does it again after a fresh rebuild. sshd declares a service:, so charly resolves the init the target needs; the box lists the supervisord candy explicitly so the assembled /etc/supervisord.conf is deterministic, and its own plan asserts sshd became a supervisord program. The acceptance content is the composed candies' own runtime probes — sshd's service and published-port checks and supervisord's control-socket check — each candy contributing its acceptance plan and not merely its binary. The box's image-scope check asserts the wiring itself: [program:sshd] in the assembled supervisord config, a block no composed candy produces on its own. Carries no plan: of its own. Every live claim here is already covered by the composed candies' runtime probes, so a bed plan could only duplicate them (C4), and the duplicate would pass for the wrong reason: testing the candy rather than this deployment.
 # Relocated from main (2026-06 box inversion) with their boxes — bare local
 # box refs (check-pod now lives under box/ in this
-# submodule). Per-box R10 beds; the cross-deployment mechanism beds
+# submodule). Per-box C11 beds; the cross-deployment mechanism beds
 # (check-cross-*) also live here now (below, before vm:) — their web
 # fixtures and the check-cross-local-driver template are
 # local to this submodule.
@@ -217,7 +217,7 @@ check-addcandy-pod:
                 exists: true
                 contains:
                     - contains: "POD-ADDCANDY-COPIED-OK"
-# check-stepkind-emit-pod — R10 witness for the F-STEP-EMIT BUILD leg: the pod-overlay
+# check-stepkind-emit-pod — C11 witness for the F-STEP-EMIT BUILD leg: the pod-overlay
 # OCITarget open external-step arm that BAKES a class:step plugin's build-context Containerfile
 # fragment. A disposable pod bed reusing the check-pod image that add_candy-overlays TWO
 # @github main-repo candies: plugin-example-stepkind (the out-of-tree class:step plugin
@@ -258,7 +258,7 @@ check-stepkind-emit-pod:
 # layer-declared volume placed with `type: encrypted`; the bed's `charly config` step runs charly's
 # in-core enc shim (encPlanFor host-prelift → verb:enc OpExecute), which drives
 # `gocryptfs -init` then `systemd-run --scope --user gocryptfs -allow_other` on the
-# host, after which the container binds the FUSE plain dir. This is the sole R10 that
+# host, after which the container binds the FUSE plain dir. This is the sole C11 that
 # exercises the extracted plugin-enc mount mechanics end-to-end. Passphrase is
 # supplied via the GOCRYPTFS_PASSWORD env hook (resolveEncPassphrase source 1) — the
 # operator exports it for the run, e.g.
@@ -292,7 +292,7 @@ check-enc-pod:
               command: "echo ENC-BED-OK > /home/user/.enc-data/charly-bed-marker && cat /home/user/.enc-data/charly-bed-marker"
               stdout:
                 - contains: "ENC-BED-OK"
-# check-enc-port-pod — R10 witness for the round-3 config-flow ORDERING regression (RCA'd
+# check-enc-port-pod — C11 witness for the round-3 config-flow ORDERING regression (RCA'd
 # 2026-07-24, team-lead, opencharly/charly#183): config_setup.go's port-resolution block runs
 # BEFORE resolveDeployVolumes and writes the per-host overlay entry (ResolvedPort) the moment a
 # deploy has ANY container port — so on a PORTED deploy's FIRST `charly config`, the overlay key
@@ -316,7 +316,7 @@ check-enc-port-pod:
         disposable: true
         lifecycle: dev
         description: >-
-            R10 witness for the round-3 config-flow ordering regression (opencharly/charly#183): proves a PORTED deploy's PROJECT-declared `volume:` override still applies on its first `charly config` despite the port-resolution block running first and pre-creating the per-host overlay entry. Reuses the `web` candy (web-layer, port: [8080], auto-allocated host port), composes the check-enc-volumes layer (which declares enc-port-data's container path) and places the encrypted backing locally (type: encrypted) — the companion to check-enc-pod, which alone declares no port and so never exercises this ordering hazard. Asserts BOTH the port resolves and is reachable (the port block ran, exactly as for any ported deploy) AND the encrypted volume is initialized and mounted (the project-declared-volume fallback still fired). Passphrase via the GOCRYPTFS_PASSWORD env hook (resolveEncPassphrase source 1) — export it for the run; the bed host needs gocryptfs + fusermount3 + a user systemd session. PRECONDITION (like check-enc-pod): this bed's enc secret must be pre-seeded once — `charly secrets set charly/enc check-enc-port-pod <passphrase>` — matching the GOCRYPTFS_PASSWORD value, BEFORE its first `charly check run`. Root cause (RCA'd 2026-07-24): `ResolveEncPassphrase`'s env-var branch (`sdk/deploykit/enc_passphrase.go`, source 1) never persists to the credential store the way its auto-generate branch does, so a brand-new bed's systemd-driven non-interactive re-config (`ExecStartPre`, no env var visible) cannot find the passphrase and times out after 2 minutes — a standing enc-mechanism gap filed as opencharly/sdk#667 (the env-var branch must persist like the auto-generate branch's `cred.Write`), not something this bed's own R10 masks: the volume-resolution fix itself is proven at the earlier `config`/mount step, independent of this precondition.
+            C11 witness for the round-3 config-flow ordering regression (opencharly/charly#183): proves a PORTED deploy's PROJECT-declared `volume:` override still applies on its first `charly config` despite the port-resolution block running first and pre-creating the per-host overlay entry. Reuses the `web` candy (web-layer, port: [8080], auto-allocated host port), composes the check-enc-volumes layer (which declares enc-port-data's container path) and places the encrypted backing locally (type: encrypted) — the companion to check-enc-pod, which alone declares no port and so never exercises this ordering hazard. Asserts BOTH the port resolves and is reachable (the port block ran, exactly as for any ported deploy) AND the encrypted volume is initialized and mounted (the project-declared-volume fallback still fired). Passphrase via the GOCRYPTFS_PASSWORD env hook (resolveEncPassphrase source 1) — export it for the run; the bed host needs gocryptfs + fusermount3 + a user systemd session. PRECONDITION (like check-enc-pod): this bed's enc secret must be pre-seeded once — `charly secrets set charly/enc check-enc-port-pod <passphrase>` — matching the GOCRYPTFS_PASSWORD value, BEFORE its first `charly check run`. Root cause (RCA'd 2026-07-24): `ResolveEncPassphrase`'s env-var branch (`sdk/deploykit/enc_passphrase.go`, source 1) never persists to the credential store the way its auto-generate branch does, so a brand-new bed's systemd-driven non-interactive re-config (`ExecStartPre`, no env var visible) cannot find the passphrase and times out after 2 minutes — a standing enc-mechanism gap filed as opencharly/sdk#667 (the env-var branch must persist like the auto-generate branch's `cred.Write`), not something this bed's own C11 masks: the volume-resolution fix itself is proven at the earlier `config`/mount step, independent of this precondition.
         volume:
             - name: enc-port-data
               type: encrypted
@@ -344,7 +344,7 @@ check-enc-port-pod:
               command: "echo ENC-PORT-BED-OK > /home/user/.enc-port-data/charly-bed-marker && cat /home/user/.enc-port-data/charly-bed-marker"
               stdout:
                 - contains: "ENC-PORT-BED-OK"
-# check-tunnel-pod — the RESOURCE-FREE R10 for the externalized tunnel EXECUTION leg
+# check-tunnel-pod — the RESOURCE-FREE C11 for the externalized tunnel EXECUTION leg
 # (candy/plugin-tunnel, verb:tunnel; C16b). plugin-tunnel is COMPILED INTO charly
 # (compiled_plugins), so — exactly like check-enc-pod exercises the compiled-in
 # plugin-enc via the host — this bed reuses the check-pod image (a minimal running pod)
@@ -387,7 +387,7 @@ check-tunnel-pod:
         disposable: true
         lifecycle: dev
         description: >-
-            Sole resource-free R10 for the externalized tunnel execution leg (candy/plugin-tunnel, verb:tunnel; C16b). plugin-tunnel is compiled into charly, so this bed reuses the check-pod image (a minimal running pod) and drives verb:tunnel's creds-free `plan` dry-run on the host during check-live — given a wire TunnelConfig the plan method returns the exact tailscale/cloudflared argv it would run WITHOUT exec, proving registry dispatch + the TunnelConfig wire round-trip + the moved command-building logic with ZERO tailscale/cloudflare credentials. Asserts both a tailscale (serve + funnel) and a cloudflare (ingress + run) plan. The pod carries no live tunnel: (a real ExecStartPost=tailscale serve on a logged-out host would fail steady-state).
+            Sole resource-free C11 for the externalized tunnel execution leg (candy/plugin-tunnel, verb:tunnel; C16b). plugin-tunnel is compiled into charly, so this bed reuses the check-pod image (a minimal running pod) and drives verb:tunnel's creds-free `plan` dry-run on the host during check-live — given a wire TunnelConfig the plan method returns the exact tailscale/cloudflared argv it would run WITHOUT exec, proving registry dispatch + the TunnelConfig wire round-trip + the moved command-building logic with ZERO tailscale/cloudflare credentials. Asserts both a tailscale (serve + funnel) and a cloudflare (ingress + run) plan. The pod carries no live tunnel: (a real ExecStartPost=tailscale serve on a logged-out host would fail steady-state).
         plan:
             - check: verb:tunnel plan builds the exact tailscale serve/funnel argv from a wire TunnelConfig — creds-free registry dispatch + config round-trip + moved argv logic
               id: tunnel-plan-tailscale
@@ -683,6 +683,6 @@ check-fedora-rpmfusion-pod:
             measured from this bed's own run, whose six rpmfusion checks name
             `RPM Fusion free signing key` and no nonfree equivalent.
             THE BED ASSERTS NOTHING OF ITS OWN: those claims are the candy's, and repeating
-            them here would be a second implementation of the same assertion (R2). What this
+            them here would be a second implementation of the same assertion (C4). What this
             bed adds is the thing only a deployment can add — that the composed image builds,
             starts and runs those checks on a live pod rather than only in a build stage.
