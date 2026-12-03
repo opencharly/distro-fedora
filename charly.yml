@@ -440,9 +440,10 @@ check-fedora-vm:
             # The bed deploys onto a VM, so the "vm" deploy substrate must be in this bed's own
             # candy closure - measured: without it, `deploy add` fails with
             # `the "vm" deploy substrate is not available in this project - its deploy plugin
-            # (plugin-deploy-vm) is not in the candy closure`. Same remedy, and the same tag, as
-            # distro-debian's and distro-ubuntu's debootstrap VM beds. opencharly/charly#1181.
-            - '@github.com/opencharly/plugin-deploy-vm/candy/plugin-deploy-vm:v2026.314.0712'
+            # (plugin-deploy-vm) is not in the candy closure`. Same remedy as distro-debian's and
+            # distro-ubuntu's debootstrap VM beds. opencharly/charly#1181. The tag reaches the guest
+            # through the deployment's recorded ssh publication (D-PUB-3).
+            - '@github.com/opencharly/plugin-deploy-vm/candy/plugin-deploy-vm:v2026.336.2345'
         install_opts:
             allow_repo_changes: true
             allow_root_tasks: true
@@ -575,7 +576,6 @@ fedora-vm:
         machine: q35
         firmware: bios
         ssh:
-            port_auto: true
             key_source: generate
         cloud_init:
             timezone: UTC
@@ -587,8 +587,8 @@ fedora-vm:
 # resolveCheckEndpoint's VM branch → `ssh -L 127.0.0.1:<rand>:127.0.0.1:80`
 # over the managed charly-check-cross-vm-http alias (the SAME host-vantage port resolver the
 # pod beds use; the guest's :80 is reached through the SSH tunnel, never
-# exposed on the host — strictly more secure than a host port-forward).
-# ssh.port_auto picks a free host SSH port (the existing auto-port mechanism);
+# published on the host — strictly more secure than a published host port).
+# The host SSH port is the deployment's derived `ssh` publication (D-PUB-3);
 # backend: libvirt so the managed-alias SSH path is exercised, not a qemu
 # fallthrough.
 web-vm:
@@ -610,7 +610,6 @@ web-vm:
             mode: user
         ssh:
             user: fedora
-            port_auto: true
             key_source: generate
         cloud_init:
             package:
