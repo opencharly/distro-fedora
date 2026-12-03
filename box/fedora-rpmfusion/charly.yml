@@ -15,7 +15,7 @@ fedora-rpmfusion:
         #
         # `base: fedora-nonfree` is what composes the candy: that BOX owns the
         # layer-rpmfusion pin, so this image inherits the whole rpmfusion check set
-        # through its base chain rather than restating the ref (R2).
+        # through its base chain rather than restating the ref (C4).
         base: fedora-nonfree
         platform:
             - linux/amd64
