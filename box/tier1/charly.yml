@@ -1,5 +1,10 @@
 tier1:
     candy:
         base: fedora
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         candy:
             - '@github.com/opencharly/layer-check-tier1-layer:v2026.271.2310'

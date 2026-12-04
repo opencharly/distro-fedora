@@ -25,16 +25,8 @@
 # The dependency is one-directional: main imports fedora; fedora imports nothing
 # back (the former two-way main↔fedora import is dissolved).
 repo: github.com/opencharly/distro-fedora
-defaults:
-    platform:
-        - linux/amd64
-    tag: auto
-    registry: ghcr.io/opencharly
-    build:
-        - rpm
-    merge:
-        auto: false
-        max_mb: 128
+default:
+    image_registry: ghcr.io/opencharly
 # No namespace import: the fedora base stack is local; candies resolve via @github refs.
 import: []
 check-charly-fedora-pod:

@@ -1,6 +1,11 @@
 selftest-image:
     candy:
         base: fedora
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         candy:
             - '@github.com/opencharly/layer-supervisord:v2026.271.1817'
             - '@github.com/opencharly/layer-charly:v2026.336.1912'

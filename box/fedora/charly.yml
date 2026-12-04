@@ -1,6 +1,13 @@
 fedora:
     candy:
         base: quay.io/fedora/fedora:43
+        platform:
+            - linux/amd64
+        build:
+            - rpm
+        merge:
+            auto: false
+            max_mb: 128
         builder:
             cargo: fedora-builder
             npm: fedora-builder

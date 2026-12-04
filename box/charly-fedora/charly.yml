@@ -1,6 +1,11 @@
 charly-fedora:
     candy:
         base: fedora
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         # Builder maps do NOT cross the `charly` namespace boundary; route the
         # standard build formats to main's fedora-builder under the `charly`
         # namespace so any pixi/npm/cargo layer added here resolves.

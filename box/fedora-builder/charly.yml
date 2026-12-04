@@ -9,6 +9,11 @@ fedora-builder:
         # same-image rpmfusion layer, breaking the builder. Putting rpmfusion in
         # the base removes that ordering dependency entirely.
         base: fedora-nonfree
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         produce:
             - pixi
             - npm
