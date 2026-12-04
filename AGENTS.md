@@ -39,4 +39,4 @@ so the addresses carry no path — do not add one here.
 **Authoritative rules live in the `opencharly` superproject's root `AGENTS.md`**
 (C0–C12, hard-cutover, AI attribution, git-workflow). This file only signposts
 and restates no rule. Delegating to sub-agents is `/charly-internals:delegation`.
-History lives in this repo's `CHANGELOG/` (one file per CalVer).
+History is this repo's `git log`: one squash commit per PR, carrying its body, at its CalVer tag.
