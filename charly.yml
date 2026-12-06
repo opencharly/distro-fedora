@@ -423,8 +423,7 @@ check-tunnel-pod:
                     - cloudflared tunnel run charly-check-tunnel
 check-fedora-core:
     vm:
-        # The core box boots fedora-vm, the Fedora 43 cloud image: Fedora has no dnf-bootstrapped
-        # VM yet (fedora-dnf is tracked in opencharly/distro-fedora#155).
+        # The core box boots fedora-vm, the Fedora 43 cloud image.
         from: fedora-vm
         disposable: true
         lifecycle: dev
