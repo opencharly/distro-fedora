@@ -1,6 +1,11 @@
 valkey-test:
     candy:
         base: fedora
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         candy:
             # The Fedora skill carrier this image owns its skill in — see candy/fedora-skills/charly.yml
             - fedora-skills

@@ -18,6 +18,11 @@ tutorial-shell:
             supervisord program. Co-residence is already proven by the composed candies' own
             plans running against this same image, so the box does not restate it.
         base: fedora
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         candy:
             # The Fedora skill carrier this image owns its skill in — see candy/fedora-skills/charly.yml
             - fedora-skills

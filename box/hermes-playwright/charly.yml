@@ -1,6 +1,11 @@
 hermes-playwright:
     candy:
         base: fedora
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         candy:
             - '@github.com/opencharly/layer-agent-forwarding:v2026.274.0608'
             - '@github.com/opencharly/layer-hermes-playwright:v2026.274.0758'

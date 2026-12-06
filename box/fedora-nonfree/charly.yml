@@ -1,6 +1,11 @@
 fedora-nonfree:
     candy:
         base: fedora
+        platform:
+            - linux/amd64
+        merge:
+            auto: false
+            max_mb: 128
         # Explicit builder map: fedora-nonfree is a base consumers compile on
         # (e.g. fedora-rpmfusion), and builder maps do NOT propagate transitively
         # through the base chain — nor across an import-namespace boundary. In

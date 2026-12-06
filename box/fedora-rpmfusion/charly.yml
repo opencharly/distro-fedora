@@ -17,6 +17,9 @@ fedora-rpmfusion:
         # layer-rpmfusion pin, so this image inherits the whole rpmfusion check set
         # through its base chain rather than restating the ref (C4).
         base: fedora-nonfree
+        merge:
+            auto: false
+            max_mb: 128
         platform:
             - linux/amd64
         description: |

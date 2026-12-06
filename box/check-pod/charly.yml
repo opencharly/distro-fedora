@@ -1,6 +1,13 @@
 check-pod:
     candy:
         base: quay.io/fedora/fedora-minimal:43
+        platform:
+            - linux/amd64
+        build:
+            - rpm
+        merge:
+            auto: false
+            max_mb: 128
         produce: []
         description: |-
             Combined fast check fixture — image/layer/pod/deploy-target mechanism smoke
