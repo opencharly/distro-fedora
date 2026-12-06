@@ -36,10 +36,6 @@ so the addresses carry no path — do not add one here.
 - `/charly-distros:tutorial-shell`, `/charly-distros:valkey-test` — the teaching
   shell quoted end to end by opencharly.ai, and the Valkey test box.
 
-**Authoritative rules live in the `opencharly` superproject's root `AGENTS.md`**
-(C0–C12, hard-cutover, AI attribution, git-workflow). This file only signposts
-and restates no rule. Delegating to sub-agents is `/charly-internals:delegation`.
-History is this repo's `git log`: one squash commit per PR, carrying its body, at its CalVer tag.
 
 ## The core check box
 
@@ -71,3 +67,8 @@ and boots. On that fresh disposable VM it then proves:
 Every other check box in this repository proves something specific to Fedora. Those boxes are
 extras: run the one whose surface a change touches, in addition to `check-fedora-core`, never
 instead of it.
+
+**Authoritative rules live in the `opencharly` superproject's root `AGENTS.md`**
+(C0–C12, hard-cutover, AI attribution, git-workflow). This file only signposts
+and restates no rule. Delegating to sub-agents is `/charly-internals:delegation`.
+History is this repo's `git log`: one squash commit per PR, carrying its body, at its CalVer tag.
