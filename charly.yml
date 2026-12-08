@@ -358,11 +358,9 @@ check-enc-volumes:
             installation to perform, as the build validator requires.
         candy:
             - '@github.com/opencharly/layer-supervisord:v2026.271.1817'
-        volume:
-            - name: enc-data
-              path: /home/user/.enc-data
-            - name: enc-port-data
-              path: /home/user/.enc-port-data
+        mount:
+            enc-data: {path: /home/user/.enc-data}
+            enc-port-data: {path: /home/user/.enc-port-data}
         plan:
             - check: the declared container paths are MOUNT POINTS, not baked image dirs — they must be absent in the image, where the deploy mounts each backing
               id: enc-volume-paths-declared
