@@ -442,7 +442,7 @@ check-fedora-vm:
         from: fedora-vm
         disposable: true
         lifecycle: dev
-        description: Sole proof the charly toolchain installs on a Fedora Cloud 43 guest — the charly candy installs the binary from the published dnf repo (the distro-repo mechanism, charly#388), landing /usr/bin/charly; the composed virtualization/gocryptfs/socat layers install their deps. Disposable Fedora Cloud 43 libvirt VM, overlays the add_candy charly layer, then asserts charly binary + version (CHARLY-BINARY-OK) and the welded command plugins dispatching project-less (WELDED-CMD-PROJECT-LESS-OK).
+        description: Deploys a disposable Fedora Cloud 43 libvirt VM and overlays the charly candy via add_candy (installed from the published dnf repo — the distro-repo mechanism — as the deployment's substrate; the composed virtualization/gocryptfs/socat layers install their deps), then proves the bed's own subject check — `libvirt-verb-dispatches`, which dispatches the libvirt verb through the out-of-process candy/plugin-vm and lists the host libvirt domains backing this VM deployment. The path-anchored /usr/bin/charly install and the welded-command assertions are NOT restated or proven here — they are the shared distro-core candy's checks, run by this repo's check-fedora-core box (core-charly-binary / core-welded-commands; D-CHK-1 parity — one home per check).
         add_candy:
             - '@github.com/opencharly/layer-charly:v2026.336.1912'
             # The bed deploys onto a VM, so the "vm" deploy substrate is in this bed's own candy
@@ -454,35 +454,8 @@ check-fedora-vm:
         install_opts:
             allow_repo_changes: true
             allow_root_tasks: true
-            skip_incompatible: true # skip composed layers lacking a guest-format section; the charly candy's copy step + composed layers install the binary and deps
+            skip_incompatible: true # skip composed layers lacking a guest-format section; the charly candy's dnf-repo install + composed layers install the binary and deps
         plan:
-            - check: |
-                command=test -x /usr/bin/charly &&
-                /usr/bin/charly version &&
-                echo CHARLY-BINARY-OK
-              id: charly-binary-installed
-              description: charly binary installed on the guest AT /usr/bin/charly via the charly candy's copy step (the localpkg package install is removed by the remove-candy-localpkg cutover). Path-anchored deliberately — the deploy stages its OWN host binary at a versioned /tmp path for deploy use (spec/exec/charly_install.go, which never alters PATH), so an unanchored `command -v charly` passes even when the candy installed nothing and cannot discriminate the install mechanism this step names.
-              stdout:
-                - contains: CHARLY-BINARY-OK
-              exit_status: 0
-              context:
-                - runtime
-              command: |
-                test -x /usr/bin/charly &&
-                /usr/bin/charly version &&
-                echo CHARLY-BINARY-OK
-            - check: the welded command plugins dispatch project-less from the installed charly binary
-              id: welded-command-project-less
-              description: the charly binary's compiled-in command:<word> plugins (doctor/vm/clean/…) dispatch project-less from /tmp on the installed binary
-              stdout:
-                - contains: WELDED-CMD-PROJECT-LESS-OK
-              exit_status: 0
-              context:
-                - runtime
-              command: |
-                cd /tmp &&
-                /usr/bin/charly doctor 2>/dev/null | grep -q 'Summary:' &&
-                echo WELDED-CMD-PROJECT-LESS-OK
             - check: the libvirt verb dispatches through the out-of-process candy/plugin-vm and lists the host libvirt domains backing this disposable VM deployment
               id: libvirt-verb-dispatches
               libvirt: list
