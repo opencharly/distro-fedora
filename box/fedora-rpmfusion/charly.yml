@@ -35,7 +35,7 @@ fedora-rpmfusion:
             rather than the "two signing keys" an earlier draft claimed. Not a
             developer image, not a demo: one candy, one service, one gate.
         candy:
-            - '@github.com/opencharly/pod-sshd:v2026.272.0324'
+            - '@github.com/opencharly/pod-sshd:v2026.338.1135'
         # No box-level plan: the rpmfusion claims belong to the candy (which the base box
         # pins and this image inherits), and the sshd claim to its candy. The composed
         # IMAGE is proven by the disposable bed `check-fedora-rpmfusion-pod`.

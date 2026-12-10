@@ -7,5 +7,5 @@ redis-server:
             auto: false
             max_mb: 128
         candy:
-            - '@github.com/opencharly/layer-supervisord:v2026.271.1817'
-            - '@github.com/opencharly/pod-redis-server-layer:v2026.272.0237'
+            - '@github.com/opencharly/layer-supervisord:v2026.338.0850'
+            - '@github.com/opencharly/pod-redis-server-layer:v2026.338.1012'
