@@ -10,6 +10,6 @@ valkey-test:
             # The Fedora skill carrier this image owns its skill in — see candy/fedora-skills/charly.yml
             - fedora-skills
 
-            - '@github.com/opencharly/layer-agent-forwarding:v2026.274.0608'
-            - '@github.com/opencharly/layer-supervisord:v2026.271.1817'
-            - '@github.com/opencharly/pod-valkey:v2026.272.0326'
+            - '@github.com/opencharly/layer-agent-forwarding:v2026.338.1049'
+            - '@github.com/opencharly/layer-supervisord:v2026.338.0850'
+            - '@github.com/opencharly/pod-valkey:v2026.343.2105'

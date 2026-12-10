@@ -7,7 +7,7 @@ web:
             auto: false
             max_mb: 128
         candy:
-            - '@github.com/opencharly/layer-supervisord:v2026.271.1817'
-            - '@github.com/opencharly/pod-web-layer:v2026.274.0635'
+            - '@github.com/opencharly/layer-supervisord:v2026.338.0850'
+            - '@github.com/opencharly/pod-web-layer:v2026.338.0913'
             # The encrypted-port bed's container-path declaration rides the image label.
             - check-enc-volumes

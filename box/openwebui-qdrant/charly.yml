@@ -13,5 +13,5 @@ openwebui-qdrant:
       auto: false
       max_mb: 128
     candy:
-      - '@github.com/opencharly/pod-openwebui:v2026.319.0943'
-      - '@github.com/opencharly/layer-qdrant:v2026.314.0709'
+      - '@github.com/opencharly/pod-openwebui:v2026.343.2035'
+      - '@github.com/opencharly/layer-qdrant:v2026.342.2305'

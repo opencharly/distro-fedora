@@ -27,9 +27,9 @@ tutorial-shell:
             # The Fedora skill carrier this image owns its skill in — see candy/fedora-skills/charly.yml
             - fedora-skills
 
-            - '@github.com/opencharly/layer-supervisord:v2026.271.1817'
-            - '@github.com/opencharly/layer-ripgrep:v2026.235.1653'
-            - '@github.com/opencharly/pod-sshd:v2026.272.0324'
+            - '@github.com/opencharly/layer-supervisord:v2026.338.0850'
+            - '@github.com/opencharly/layer-ripgrep:v2026.338.1009'
+            - '@github.com/opencharly/pod-sshd:v2026.338.1135'
         plan:
             # The box asserts ONE thing, and only what composition itself produces.
             #
