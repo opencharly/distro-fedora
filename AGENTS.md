@@ -50,7 +50,7 @@ Run it with:
     charly check run check-fedora-core
 
 Run it for every runtime change to this repository. The change class selects the gate a given
-change owes (`/charly-check:check`, "the R10 gate by change class").
+change owes (`/charly-check:check`, "the C11 gate by change class").
 
 The box's VM is built from Fedora's VM recipe, so a run first proves that the recipe builds
 and boots. On that fresh disposable VM it then proves:
