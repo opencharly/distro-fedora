@@ -64,13 +64,16 @@ check-charly-fedora-pod:
 check-openwebui-qdrant-pod:
     pod:
         image: openwebui-qdrant
+        publish:
+            port-6333: {port: auto}
+            port-8080: {port: auto}
         disposable: true
         lifecycle: dev
         description: Sole proof of the Qdrant RAG vector store contract — the openwebui-qdrant image (Open WebUI + Qdrant composed on the Fedora base) deployed as a disposable pod. Asserts the served open-webui version, then that Open WebUI's own container reaches the Qdrant server with the credential the secret_accept injected and that a collection written with that credential is listed by the server. Carries no port pin, so concurrent runs cannot collide with a production deploy.
         env:
             WEBUI_ADMIN_EMAIL: admin@openwebui-qdrant.example
         plan:
-            - check: the running service serves the open-webui version the composed candy pins (0.13.3), read from its own /api/config
+            - check: the running service serves the open-webui version the composed candy pins (0.13.4), read from its own /api/config
               id: openwebui-qdrant-served-version
               context:
                 - runtime
@@ -81,7 +84,7 @@ check-openwebui-qdrant-pod:
                 http: http://127.0.0.1:${HOST_PORT:8080}/api/config
                 status: 200
                 body:
-                  - contains: '"version":"0.13.3"'
+                  - contains: '"version":"0.13.4"'
             # The provide's name is QDRANT_URL; the entrypoint maps it onto QDRANT_URI inside
             # the service process. An exec-side probe therefore sees QDRANT_URL and the key,
             # not VECTOR_DB/QDRANT_URI — so it exercises exactly what the entrypoint consumed.
@@ -305,6 +308,8 @@ check-enc-pod:
 check-enc-port-pod:
     pod:
         image: web
+        publish:
+            port-8080: {port: auto}
         disposable: true
         lifecycle: dev
         description: >-
@@ -503,6 +508,8 @@ check-cross-vm-http:
 check-cross-local-http:
     pod:
         image: web
+        publish:
+            port-8080: {port: auto}
         plan:
             - check: http=http://127.0.0.1:${HOST_PORT:8080}/
               id: web-fixture-up
