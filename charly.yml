@@ -28,7 +28,7 @@ repo: github.com/opencharly/distro-fedora
 default:
     image_registry: ghcr.io/opencharly
 # No namespace import: the fedora base stack is local; candies resolve via @github refs.
-import: []
+import: {}
 check-charly-fedora-pod:
     pod:
         image: charly-fedora
@@ -635,11 +635,7 @@ check-cross-local-driver:
             Minimal kind:local template establishing a host venue a sibling check drives by tree position.
         candy:
             - '@github.com/opencharly/layer-check-cross-local-driver-layer:v2026.338.1025'
-discover:
-    - path: box
-      recursive: true
-    - path: candy
-      recursive: true
+discover: [box, candy]
 
 
 # =============================================================================
